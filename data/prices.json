@@ -1,6 +1,6 @@
 {
-  "updated_at": null,
-  "source": "Prezzi di riferimento al 10 novembre 2026, in attesa di verifica MIMIT",
+  "updated_at": "2026-12-03T12:03:10+00:00",
+  "source": "MIMIT – Osservaprezzi Carburanti",
   "stations": {
     "arz": {
       "price": 2.499,
@@ -9,18 +9,21 @@
     },
     "can": {
       "price": 1.999,
-      "reported_at": "04/11/2026",
-      "status": "reference"
+      "reported_at": "01/12/2026 15:29:03",
+      "status": "official",
+      "source": "MIMIT"
     },
     "eni": {
-      "price": 1.719,
-      "reported_at": "09/11/2026",
-      "status": "reference"
+      "price": 1.969,
+      "reported_at": "01/12/2026 07:37:09",
+      "status": "official",
+      "source": "MIMIT"
     },
     "sao": {
       "price": 2.199,
-      "reported_at": "10/11/2026",
-      "status": "reference"
+      "reported_at": "01/12/2026 16:43:32",
+      "status": "official",
+      "source": "MIMIT"
     }
   }
 }
