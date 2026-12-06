@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://angid18.github.io/metano-convenienza/
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v4
@@ -42,7 +42,20 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/prices.json
             git commit -m "Aggiorna prezzi metano MIMIT"
-            git push
+            # La branch può aver ricevuto modifiche durante il recupero prezzi.
+            # Il rebase conserva sia le novità del codice sia il nuovo prezzo.
+            for ATTEMPT in 1 2 3; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$ATTEMPT" -eq 3 ]; then
+                echo "::error::Impossibile salvare i prezzi per modifiche concorrenti"
+                exit 1
+              fi
+              sleep 3
+            done
           fi
       - name: Crea i file per il sito
         run: |
@@ -56,6 +69,16 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Attendi propagazione dell'artefatto su GitHub
+        run: sleep 20
       - name: Pubblica il sito
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Attendi prima di eventuale retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 25
+      - name: Riprova solo la pubblicazione senza ricaricare l'artefatto
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
         uses: actions/deploy-pages@v4
