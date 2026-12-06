@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T18:25:04+00:00",
+  "updated_at": "2026-12-06T13:10:44+00:00",
   "source": "MIMIT – Osservaprezzi Carburanti",
   "stations": {
     "arz": {
@@ -21,7 +21,7 @@
     },
     "sao": {
       "price": 2.199,
-      "reported_at": "01/12/2026 16:43:32",
+      "reported_at": "05/12/2026 03:18:13",
       "status": "official",
       "source": "MIMIT"
     }
