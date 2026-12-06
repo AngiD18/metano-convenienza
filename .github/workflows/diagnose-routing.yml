@@ -1,0 +1,44 @@
+name: Diagnostica cartografia reale
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/diagnose-routing.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica le API pubbliche dei percorsi con dati non personali
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          const sample = {locations:[{lat:45.36,lon:12.15},{lat:45.41,lon:12.20}],costing:'auto',costing_options:{auto:{shortest:true}},units:'kilometers',format:'osrm',shape_format:'geojson',directions_type:'none'};
+          const urls = [
+            ['Nominatim', 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&q=Via%20del%20Mare%206%20Candiana%20PD%20Italia', d=>Array.isArray(d)&&d.length>0],
+            ['Photon', 'https://photon.komoot.io/api/?limit=5&lang=it&q=Via%20del%20Mare%206%20Candiana', d=>Array.isArray(d.features)],
+            ['Valhalla', 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(sample)), d=>Array.isArray(d.routes)&&d.routes.length>0&&Number.isFinite(d.routes[0].distance)],
+            ['OSRM', 'https://router.project-osrm.org/route/v1/driving/12.15,45.36;12.20,45.41?overview=full&geometries=geojson&steps=false&alternatives=3', d=>d.code==='Ok'&&d.routes?.length>0],
+          ];
+          let usableGeo=0, usableRoute=0;
+          for (const [name,url,validate] of urls) {
+            try {
+              const res=await fetch(url,{headers:{'User-Agent':'MetanoConfrontoDiagnostic/1.0 (github.com/AngiD18/metano-convenienza)','Accept':'application/json'},signal:AbortSignal.timeout(22000)});
+              const data=await res.json();
+              const ok=res.ok&&Boolean(validate(data));
+              console.log(name, 'HTTP',res.status,'CORS',res.headers.get('access-control-allow-origin')??'(assente)','valid=',ok,'snippet=',JSON.stringify(data).slice(0,200));
+              if(ok && (name==='Nominatim'||name==='Photon'))usableGeo++;
+              if(ok && (name==='Valhalla'||name==='OSRM'))usableRoute++;
+            } catch(e) { console.log('WARN',name,e.name,e.message); }
+          }
+          console.log('Esito geocodifica',usableGeo,'/2; instradamento',usableRoute,'/2');
+          if(!usableGeo || !usableRoute)process.exitCode=1;
+          JS
