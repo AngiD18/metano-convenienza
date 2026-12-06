@@ -1,0 +1,28 @@
+name: Test app metano iPhone
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tests/**
+      - .github/workflows/test-web.yml
+      - index.html
+
+permissions:
+  contents: read
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Installa browser di test
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Testa versione pubblicata in Safari-like mobile viewport
+        run: node tests/e2e.mjs
