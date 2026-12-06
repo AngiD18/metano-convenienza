@@ -108,14 +108,18 @@ def main():
     if not found:
         raise RuntimeError("Nessun prezzo metano verificabile: non modifico i prezzi")
     existing = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    merged = {**existing.get("stations", {}), **found}
+    if merged == existing.get("stations", {}):
+        print("Dati MIMIT verificati: nessuna variazione da pubblicare")
+        return
     data = {
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "MIMIT – Osservaprezzi Carburanti",
-        "stations": {**existing.get("stations", {}), **found},
+        "stations": merged,
     }
     OUTPUT.parent.mkdir(exist_ok=True, parents=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Prezzi aggiornati:", ", ".join(found), "(altri valori conservati)")
+    print("Prezzi modificati:", ", ".join(found), "(altri valori conservati)")
 
 if __name__ == "__main__":
     main()
