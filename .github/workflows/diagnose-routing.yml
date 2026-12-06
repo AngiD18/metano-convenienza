@@ -24,8 +24,8 @@ jobs:
           const sample = {locations:[{lat:45.36,lon:12.15},{lat:45.41,lon:12.20}],costing:'auto',costing_options:{auto:{shortest:true}},units:'kilometers',format:'osrm',shape_format:'geojson',directions_type:'none'};
           const urls = [
             ['Nominatim', 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&q=Via%20del%20Mare%206%20Candiana%20PD%20Italia', d=>Array.isArray(d)&&d.length>0],
-            ['Photon', 'https://photon.komoot.io/api/?limit=5&lang=it&q=Via%20del%20Mare%206%20Candiana', d=>Array.isArray(d.features)],
-            ['Valhalla', 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(sample)), d=>Array.isArray(d.routes)&&d.routes.length>0&&Number.isFinite(d.routes[0].distance)],
+            ['Photon', 'https://photon.komoot.io/api/?limit=5&lang=en&q=Via%20del%20Mare%206%20Candiana', d=>Array.isArray(d.features)],
+            ['Valhalla', 'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify(sample)), d=>Array.isArray(d.routes)&&d.routes.length>0&&Number.isFinite(d.routes[0].distance)&&Array.isArray(d.routes[0].geometry?.coordinates)],
             ['OSRM', 'https://router.project-osrm.org/route/v1/driving/12.15,45.36;12.20,45.41?overview=full&geometries=geojson&steps=false&alternatives=3', d=>d.code==='Ok'&&d.routes?.length>0],
           ];
           let usableGeo=0, usableRoute=0;
