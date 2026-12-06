@@ -117,7 +117,7 @@ async function geocode(addr){
  // Se Nominatim non risponde, Photon è una seconda fonte pubblica OSM.
  // Accettiamo soltanto una corrispondenza con la via richiesta, per non usare il centro del comune.
  try{
-  const r=await fetchTimeout('https://photon.komoot.io/api/?limit=5&lang=it&q='+encodeURIComponent(addr),{},20000);
+  const r=await fetchTimeout('https://photon.komoot.io/api/?limit=5&lang=en&q='+encodeURIComponent(addr),{},20000);
   const data=await r.json(),normalized=geoKey(addr);
   const candidate=(data.features||[]).find(f=>{
    const p=f.properties||{},street=p.street||p.name;
