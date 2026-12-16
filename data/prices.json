@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T04:32:24+00:00",
+  "updated_at": "2026-12-16T19:38:41+00:00",
   "source": "MIMIT – Osservaprezzi Carburanti",
   "stations": {
     "arz": {
@@ -9,7 +9,7 @@
     },
     "can": {
       "price": 1.999,
-      "reported_at": "12/12/2026 15:53:03",
+      "reported_at": "14/12/2026 15:55:08",
       "status": "official",
       "source": "MIMIT"
     },
