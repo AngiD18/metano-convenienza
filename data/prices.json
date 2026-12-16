@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T07:04:27+00:00",
+  "updated_at": "2026-12-16T04:32:24+00:00",
   "source": "MIMIT – Osservaprezzi Carburanti",
   "stations": {
     "arz": {
@@ -15,7 +15,7 @@
     },
     "eni": {
       "price": 1.969,
-      "reported_at": "11/12/2026 06:28:09",
+      "reported_at": "14/12/2026 06:31:19",
       "status": "official",
       "source": "MIMIT"
     },
